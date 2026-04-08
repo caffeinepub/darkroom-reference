@@ -1,0 +1,85 @@
+type _ImmutableObjectStorageRefillResult = 
+ record {
+   success: opt bool;
+   topped_up_amount: opt nat;
+ };
+type _ImmutableObjectStorageRefillInformation = record {
+                                                  proposed_top_up_amount:
+                                                   opt nat;};
+type _ImmutableObjectStorageCreateCertificateResult = 
+ record {
+   blob_hash: text;
+   method: text;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type Timestamp = int;
+type ResourceLinks = 
+ record {
+   cheqroomUrl: text;
+   microsoftFormsUrl: text;
+ };
+type GuideMetadata = 
+ record {
+   description: opt text;
+   fileKey: ExternalBlob;
+   filename: text;
+   id: GuideId;
+   title: text;
+   uploadDate: Timestamp;
+ };
+type GuideId = nat;
+type FilmChartEntry = 
+ record {
+   d76OneToOneTime: text;
+   d76StockTime: text;
+   dryNotes: text;
+   dryTime: nat;
+   ecoProDevTime: text;
+   filmBrand: text;
+   finalWashNotes: text;
+   finalWashTime: nat;
+   fixerAgitationNote: text;
+   fixerTime: float64;
+   hypoclearAgitationNote: text;
+   hypoclearTime: float64;
+   id: nat;
+   photoFloAgitationNote: text;
+   photoFloTime: float64;
+   preSoakNotes: text;
+   preSoakTime: nat;
+   washNotes: text;
+   washTime: nat;
+ };
+type ExternalBlob = blob;
+service : {
+  _immutableObjectStorageBlobsAreLive: (hashes: vec blob) -> (vec bool) query;
+  _immutableObjectStorageBlobsToDelete: () -> (vec blob) query;
+  _immutableObjectStorageConfirmBlobDeletion: (blobs: vec blob) -> ();
+  _immutableObjectStorageCreateCertificate: (blobHash: text) ->
+   (_ImmutableObjectStorageCreateCertificateResult);
+  _immutableObjectStorageRefillCashier: (refillInformation:
+   opt _ImmutableObjectStorageRefillInformation) ->
+   (_ImmutableObjectStorageRefillResult);
+  _immutableObjectStorageUpdateGatewayPrincipals: () -> ();
+  _initializeAccessControl: () -> ();
+  addFilmChartEntry: (entry: FilmChartEntry) -> (nat);
+  addGuide: (title: text, description: opt text, fileKey: ExternalBlob,
+   filename: text) -> (GuideId);
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  deleteFilmChartEntry: (id: nat) -> (bool);
+  deleteGuide: (id: GuideId) -> (bool);
+  getCallerUserRole: () -> (UserRole) query;
+  getGuide: (id: GuideId) -> (opt GuideMetadata) query;
+  getResourceLinks: () -> (ResourceLinks) query;
+  isCallerAdmin: () -> (bool) query;
+  listFilmChartEntries: () -> (vec FilmChartEntry) query;
+  listGuides: () -> (vec GuideMetadata) query;
+  setCheqroomUrl: (url: text) -> ();
+  setMicrosoftFormsUrl: (url: text) -> ();
+  updateFilmChartEntry: (id: nat, entry: FilmChartEntry) -> (bool);
+}

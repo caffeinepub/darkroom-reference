@@ -1,0 +1,71 @@
+// Version: 1.0.0
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type ExternalBlob__246066408 = Blob;
+type FilmChartEntry__694656623 =
+  {
+    d76OneToOneTime : Text;
+    d76StockTime : Text;
+    dryNotes : Text;
+    dryTime : Nat;
+    ecoProDevTime : Text;
+    filmBrand : Text;
+    finalWashNotes : Text;
+    finalWashTime : Nat;
+    fixerAgitationNote : Text;
+    fixerTime : Float;
+    hypoclearAgitationNote : Text;
+    hypoclearTime : Float;
+    id : Nat;
+    photoFloAgitationNote : Text;
+    photoFloTime : Float;
+    preSoakNotes : Text;
+    preSoakTime : Nat;
+    washNotes : Text;
+    washTime : Nat
+  };
+type GuideId__204567718 = GuideId__241435462;
+type GuideId__241435462 = Nat;
+type GuideMetadata__1005711904 =
+  {
+    description : ?Text;
+    fileKey : ExternalBlob__246066408;
+    filename : Text;
+    id : GuideId__204567718;
+    title : Text;
+    uploadDate : Timestamp__301639476
+  };
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type Timestamp__301639476 = Int;
+type UserRole__1054455867 = {#admin; #guest; #user};
+actor {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1054455867>
+    };
+  stable filmChartEntries :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?FilmChartEntry__694656623]];
+      var elementIndex : Nat__490723111
+    };
+  stable guides :
+    {
+      var root : Node__46230540<GuideId__241435462, GuideMetadata__1005711904>;
+      var size : Nat__490723111
+    };
+  stable nextGuideId : {var val : Nat};
+  stable resourceLinks :
+    {var cheqroomUrl : Text; var microsoftFormsUrl : Text}
+};

@@ -1,0 +1,24 @@
+{
+  "overview": "A mobile-friendly darkroom photography reference tool for community college students. Features a comprehensive film development chart for 35mm films using Kodak D76 developer at 68°F, a PDF guides section for instructor-uploaded documents, and a quick links section for external resources including a student contract form and equipment checkout system.",
+  "features": [
+    "Film development chart with development times at 68°F for common 35mm film stocks",
+    "Kodak D76 developer times for stock and 1:1 dilution ratios",
+    "Ecopro Fixer, Ecopro Hypoclear, and Kodak Photo-Flo times in the chart",
+    "Searchable and filterable film chart by brand name",
+    "PDF guides upload by instructor, public download by students",
+    "Instructor admin panel with Internet Identity login",
+    "Editable resource links for student contract (Microsoft Forms) and equipment checkout (Cheqroom)",
+    "Mobile-responsive layout for darkroom use"
+  ],
+  "category": "education",
+  "tags": [
+    "darkroom",
+    "photography",
+    "film",
+    "education",
+    "community-college",
+    "reference",
+    "chemistry"
+  ],
+  "last_updated": "2026-04-08T20:45:45.374Z"
+}
